@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Vakanster Sens Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue:#00eaff;
+  --dark:#050b1e;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Inter','Montserrat',Arial,sans-serif;
+  background:radial-gradient(circle at top,#0d2a3f,var(--dark) 70%);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 50px;
+  background:rgba(0,0,0,.4);
+  backdrop-filter:blur(8px);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:var(--blue);
+  text-shadow:0 0 15px var(--blue);
+}
+nav a{
+  margin-left:25px;
+  color:#bbb;
+  text-decoration:none;
+  font-weight:600;
+}
+nav a:hover{color:white}
+
+/* HERO */
+.hero{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:40px;
+  padding:80px 50px;
+  align-items:center;
+}
+.hero h1{font-size:56px}
+.hero span{color:var(--blue);text-shadow:0 0 25px var(--blue)}
+.hero p{font-size:20px;color:#ccc;margin-top:10px}
+.hero img{
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 0 50px #00eaff44;
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+
+/* RULES */
+.rules{
+  margin:40px 50px;
+  padding:40px;
+  border-radius:25px;
+  background:linear-gradient(160deg,#0d2a3f,#020815);
+  box-shadow:0 0 40px #00eaff33;
+}
+.rules h2{
+  font-size:32px;
+  margin-bottom:15px;
+  color:var(--blue);
+}
+.rules-text{
+  font-size:18px;
+  color:#ccc;
+  line-height:1.6;
+  margin-bottom:25px;
+}
+.rules table{width:100%;border-collapse:collapse}
+.rules th{
+  padding:15px;
+  background:#00eaff22;
+  color:var(--blue);
+  text-align:left;
+}
+.rules td{
+  padding:15px;
+  border-top:1px solid #ffffff22;
+}
+.rules-footer{
+  margin-top:20px;
+  text-align:center;
+  color:#aaa;
+}
+
+/* PRODUCTS */
+.products{
+  padding:60px 50px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:35px;
+}
+.card{
+  border-radius:25px;
+  overflow:hidden;
+  cursor:pointer;
+  background:linear-gradient(160deg,#0d2a3f,#020815);
+  transition:.4s;
+}
+.card:hover{transform:translateY(-10px) scale(1.05)}
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+.card-content{padding:25px}
+.price{font-weight:bold;margin-top:10px}
+
+/* COLORS */
+.champion{border:2px solid #ffd700}
+.elite{border:2px solid #ffffff}
+.legendary{border:2px solid #0040ff}
+
+/* CART */
+.cart{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:var(--blue);
+  color:black;
+  padding:16px 24px;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Vakanster</div>
+  <nav>
+    <a href="https://t.me/+z_ogKrn946k3MDEy" target="_blank">Telegram</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Лучшие <span>фикс-сенсы</span></h1>
+    <p>Плавность • Контроль • Точность</p>
+  </div>
+  <img src="https://image2url.com/r2/default/images/1769709403169-350d6ab0-b829-417d-81da-2df6e57bc488.png">
+</section>
+
+<section class="rules">
+  <h2>⚠️ ВНИМАНИЕ</h2>
+  <p class="rules-text">
+    Чем дороже фикс-сенса, тем она стабильнее и эффективнее.
+    Фиксы за 100–200 голды рабочие, но эффект может быть слабее.
+  </p>
+  <table>
+    <tr><th>Вопрос</th><th>Ответ</th></tr>
+    <tr><td>Почему разные цены?</td><td>Цена = качество и результат</td></tr>
+    <tr><td>Почему нет видео?</td><td>Обзоры только на топ-фикс</td></tr>
+  </table>
+  <div class="rules-footer">Спасибо за понимание 🤍</div>
+</section>
+
+<section class="products">
+
+  <!-- Чемпион -->
+  <div class="card champion" onclick="selectProduct('даётся фикс.')">
+    <img src="https://image2url.com/r2/default/images/1769708494214-26b37846-b809-4044-a883-58d4d0e9301f.jpg">
+    <div class="card-content">
+      <h3>Чемпион</h3>
+      <div class="price">100 голды • 450 ₸</div>
+    </div>
+  </div>
+
+  <!-- Чемпион iOS -->
+  <div class="card champion" onclick="selectProduct('даётся фикс.')">
+    <img src="https://image2url.com/r2/default/images/1769708494214-26b37846-b809-4044-a883-58d4d0e9301f.jpg">
+    <div class="card-content">
+      <h3>Чемпион iOS</h3>
+      <div class="price">100 голды • 450 ₸</div>
+    </div>
+  </div>
+
+  <!-- Элита -->
+  <div class="card elite" onclick="selectProduct('Даётся фикс + чувствительность + ростяг.')">
+    <img src="https://image2url.com/r2/default/images/1769708626521-8db0bcf5-96a4-4e7b-acc2-fad34d5f47a5.jpg">
+    <div class="card-content">
+      <h3>Элита</h3>
+      <div class="price">200 голды • 900 ₸</div>
+    </div>
+  </div>
+
+  <!-- Элита iOS -->
+  <div class="card elite" onclick="selectProduct('Даётся фикс + чувствительность.')">
+    <img src="https://image2url.com/r2/default/images/1769708626521-8db0bcf5-96a4-4e7b-acc2-fad34d5f47a5.jpg">
+    <div class="card-content">
+      <h3>Элита iOS</h3>
+      <div class="price">150 голды • 675 ₸</div>
+    </div>
+  </div>
+
+  <!-- Легендарный -->
+  <div class="card legendary" onclick="selectProduct('Даётся мой фикс + моя чувствительность + даются адекватные ростяги + мой худ.')">
+    <img src="https://image2url.com/r2/default/images/1769708769615-3ca736f3-9cac-4b2e-8159-cc93da37c3c8.png">
+    <div class="card-content">
+      <h3>Легендарный</h3>
+      <div class="price">300 голды • 1350 ₸</div>
+    </div>
+  </div>
+
+  <!-- Легендарный iOS -->
+  <div class="card legendary" onclick="selectProduct('Даётся фикс + моя чувствительность + мой худ.')">
+    <img src="https://image2url.com/r2/default/images/1769708769615-3ca736f3-9cac-4b2e-8159-cc93da37c3c8.png">
+    <div class="card-content">
+      <h3>Легендарный iOS</h3>
+      <div class="price">180 голды • 810 ₸</div>
+    </div>
+  </div>
+
+  <!-- НОВЫЙ: Bluestacks -->
+  <div class="card champion" onclick="selectProduct('Bluestacks.')">
+    <img src="https://image2url.com/r2/default/images/1769711787355-f63aecda-ae14-4599-8d4d-3c97ffbc349b.webp">
+    <div class="card-content">
+      <h3>Bluestacks</h3>
+      <div class="price">500 голды • 1800 ₸</div>
+    </div>
+  </div>
+
+  <!-- НОВЫЙ: ULTRAELITACHAMPLEGENDX -->
+  <div class="card legendary" onclick="selectProduct('ULTRAELITACHAMPLEGENDX.')">
+    <img src="https://image2url.com/r2/default/images/1769711526572-d4d93827-08df-4af5-8dce-1e70afbce85b.jpg">
+    <div class="card-content">
+      <h3>ULTRAELITACHAMPLEGENDX</h3>
+      <div class="price">600 голды • 2700 ₸</div>
+    </div>
+  </div>
+
+</section>
+
+<div class="cart" onclick="goTelegram()">Оформить заказ</div>
+
+<script>
+function selectProduct(name){
+  alert(name + " выбран");
+}
+function goTelegram(){
+  window.location.href="https://t.me/+z_ogKrn946k3MDEy";
+}
+</script>
+
+</body>
+</html>
